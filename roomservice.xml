@@ -3,18 +3,18 @@
     <!-- Device tree -->
     <project name="Badmaneers/device_realme_even_rui4" path="device/realme/even" remote="github" revision="lineage-24.0" />
 
-    <!-- Kernel tree -->
-    <project name="Badmaneers/kernel_realme_even" path="kernel/realme/even" remote="github" revision="rui4-clean" />
+    <!-- Kernel 6.6 non-GKI with KernelSU manual hooks -->
+    <project name="Badmaneers/kernel_realme_even-6.6" path="kernel/realme/even" remote="github" revision="even-6.6-nongki" />
 
-    <!--Vendor -->
-    <project path="vendor/realme/even" name="Badmaneers/vendor_realme_even_rui4" remote="github" revision="los-24.0" />
+    <!-- Vendor for LineageOS 24 + 6.6 -->
+    <project path="vendor/realme/even" name="Badmaneers/vendor_realme_even_rui4" remote="github" revision="los-24.0-6.6" />
 
-    <!--IMS -->
+    <!-- IMS -->
     <project path="vendor/mediatek/ims" name="techyminati/android_vendor_mediatek_ims" remote="github" revision="android-16-qpr2" />
 
-    <!--Oplus hw -->
+    <!-- Oplus hw -->
     <project path="hardware/oplus" name="LineageOS/android_hardware_oplus" remote="github" revision="lineage-24.0" />
-    
+
     <!-- Mediatek hw -->
     <project name="LineageOS/android_hardware_mediatek" path="hardware/mediatek" remote="github" revision="lineage-24.0" />
 
