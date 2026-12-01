@@ -1,36 +1,24 @@
-# Manifest for building LineageOS 21 for even (Realme C25 / Realme C25s / Realme Narzo 50A)
+# LineageOS 24 (Android 17) for even - stock 4.19 kernel
 
-`RMX3191` is the codename for the Realme C25.
+This is the normal variant. The `lineage-24.0-6.6` branch is the 6.6 variant. They share the same device tree and everything else, only the kernel and vendor revisions differ.
 
-`RMX3195` is the codename for the Realme C25s.
+Pinned in this branch:
+- device: `Badmaneers/device_realme_even_rui4` @ `lineage-24.0`
+- kernel: `Badmaneers/kernel_realme_even` @ `rui4-clean` (4.19)
+- vendor: `Badmaneers/vendor_realme_even_rui4` @ `los-24.0`
+- all other projects: LineageOS 24 branches
 
-`RMX3430` is the codename for the Realme Narzo 50A.
+Build:
 
-Some extremely basic instructions:
-- Make a new directory for LineageOS sources and enter it:
 ```
-mkdir lineage-23.2
-cd lineage-23.2
-```
-
-- Initialize repo in this directory with the LineageOS 21 android repository:
-```
-repo init -u https://github.com/LineageOS/android.git -b lineage-23.2.0 --git-lfs
-```
-
-- Clone this repository to .repo/local_manifests for roomservice.xml containing the repositories needed to build for these devices:
-```
-git clone https://github.com/Badmaneers/even-manifests.git -b lineage-23.2 .repo/local_manifests
-```
-
-- Sync all of the repositories in manifests (including LineageOS manifests):
-```
-repo sync --force-sync --no-tags --no-clone-bundle -c
-```
-
-- Finally, build as you like. For example, for a recovery-installable package:
-```
+mkdir lineage-24
+cd lineage-24
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+git clone https://github.com/SeifHossam20/even_manifest.git -b lineage-24.0 .repo/local_manifests
+repo sync --force-sync --no-tags --no-clone-bundle -c -j4
 . build/envsetup.sh
 lunch lineage_even-userdebug
 mka bacon
 ```
+
+Flash boot.img, dtbo.img, vendor.img and system.img from the same build. No format, userdata is untouched.
